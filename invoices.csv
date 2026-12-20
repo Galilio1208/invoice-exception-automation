@@ -1,0 +1,11 @@
+key,actor,supplier,invoice,po,cents,currency
+intake-01,alex,NORTH,INV-001,PO01,100000,USD
+intake-02,alex,NORTH,INV-002,PO02,80500,USD
+intake-03,bea,EAST,INV-003,PO03,249000,USD
+intake-04,alex,WEST,INV-004,PO04,1500000,USD
+intake-05,alex,EAST,INV-005,PO05,480000,USD
+intake-06,alex,WEST,INV-006,PO06,420000,USD
+intake-07,alex,NORTH,INV-007,PO07,125000,USD
+intake-08,alex,EAST,INV-008,PO08,150000,USD
+intake-09,alex,NORTH,inv 001,PO01,100000,USD
+intake-01,alex,NORTH,INV-001,PO01,100000,USD

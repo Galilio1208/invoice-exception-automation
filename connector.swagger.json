@@ -1,0 +1,314 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Invoice review sandbox",
+    "version": "1.0",
+    "description": "Synthetic workflow only. Demo headers do not authenticate a caller."
+  },
+  "host": "127.0.0.1:8765",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/invoices": {
+      "post": {
+        "operationId": "SubmitInvoice",
+        "summary": "SubmitInvoice",
+        "parameters": [
+          {
+            "name": "X-Demo-Actor",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/Invoice"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Case"
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "schema": {
+              "$ref": "#/definitions/Fault"
+            }
+          }
+        }
+      }
+    },
+    "/decisions": {
+      "post": {
+        "operationId": "RecordDecision",
+        "summary": "RecordDecision",
+        "parameters": [
+          {
+            "name": "X-Demo-Actor",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/Decision"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Case"
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "schema": {
+              "$ref": "#/definitions/Fault"
+            }
+          }
+        }
+      }
+    },
+    "/queue": {
+      "get": {
+        "operationId": "ListPending",
+        "summary": "ListPending",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Case"
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "schema": {
+              "$ref": "#/definitions/Fault"
+            }
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "operationId": "ListHistory",
+        "summary": "ListHistory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Transition"
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "schema": {
+              "$ref": "#/definitions/Fault"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Invoice": {
+      "type": "object",
+      "properties": {
+        "supplier": {
+          "type": "string"
+        },
+        "invoice": {
+          "type": "string"
+        },
+        "po": {
+          "type": "string"
+        },
+        "cents": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "USD"
+          ]
+        }
+      },
+      "required": [
+        "supplier",
+        "invoice",
+        "po",
+        "cents",
+        "currency"
+      ]
+    },
+    "Decision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "reject"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "decision",
+        "note"
+      ]
+    },
+    "Case": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "supplier": {
+          "type": "string"
+        },
+        "invoice": {
+          "type": "string"
+        },
+        "po": {
+          "type": "string"
+        },
+        "cents": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "submitter": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "supplier",
+        "invoice",
+        "po",
+        "cents",
+        "submitter",
+        "status",
+        "reason"
+      ]
+    },
+    "Transition": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "at_utc": {
+          "type": "string"
+        },
+        "case_id": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "actor": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "old_status": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "new_status": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "request_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "at_utc",
+        "case_id",
+        "actor",
+        "action",
+        "old_status",
+        "new_status",
+        "note",
+        "request_key"
+      ]
+    },
+    "Fault": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  }
+}

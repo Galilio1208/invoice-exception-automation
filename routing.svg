@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="508" viewBox="0 0 1080 508" role="img" aria-labelledby="t d">
+<title id="t">From invoice intake to approval</title>
+<desc id="d">Ten requests produced eight cases. Two invoices matched, three were blocked, and three required review. Reviewers approved two and rejected one. No payment was made.</desc>
+<rect width="1080" height="508" rx="16" fill="#f1f5f8"/>
+<g font-family="Arial,sans-serif" fill="#142e45">
+<text x="36" y="42" font-size="15" font-weight="700" letter-spacing="2" fill="#115f67">ACCOUNTS PAYABLE   /   SYNTHETIC REPLAY</text>
+<text x="36" y="90" font-size="34" font-weight="700">Which invoices need a human decision?</text>
+<path d="M250 275 H304 V166 H357 M304 275 H357 M304 275 V384 H357 M632 275 H689 V220 H749 M689 275 V331 H749" stroke="#869aab" stroke-width="3" fill="none"/>
+<g fill="#738899"><path d="M352 160l10 6-10 6ZM352 269l10 6-10 6ZM352 378l10 6-10 6ZM744 214l10 6-10 6ZM744 325l10 6-10 6Z"/></g>
+<rect x="36" y="190" width="217" height="170" rx="10" fill="#122e47"/>
+<g fill="white" font-size="17"><text x="58" y="225" fill="#b7d9ef">10 requests</text><text x="58" y="268" font-size="30" font-weight="700">8 cases</text><text x="58" y="298">$31,045 submitted</text><text x="58" y="334" fill="#b7d9ef" font-size="15">1 retry · 1 duplicate</text></g>
+<g stroke-width="1.5"><rect x="363" y="122" width="269" height="88" rx="9" fill="#e0f2ed" stroke="#82b6a6"/>
+<rect x="363" y="231" width="269" height="88" rx="9" fill="#e1ecf9" stroke="#839fbe"/>
+<rect x="363" y="340" width="269" height="88" rx="9" fill="#fbede4" stroke="#dda888"/>
+<rect x="755" y="176" width="289" height="88" rx="9" fill="white" stroke="#b2c3cf"/>
+<rect x="755" y="287" width="289" height="88" rx="9" fill="white" stroke="#b2c3cf"/></g>
+<g font-size="20" font-weight="700">
+<text x="383" y="158" fill="#126552">2 matched · $1,805</text>
+<text x="383" y="267" fill="#254f85">3 in review · $18,740</text>
+<text x="383" y="376" fill="#94431e">3 blocked · $10,500</text>
+<text x="775" y="212" fill="#126552">2 approved · $17,490</text>
+<text x="775" y="323" fill="#94431e">1 rejected · $1,250</text>
+</g>
+<g font-size="16" fill="#384e60">
+<text x="383" y="186">Within both tolerances</text>
+<text x="383" y="295">Variance or high value</text>
+<text x="383" y="404">No approval override</text>
+<text x="775" y="240">One required a second vote</text>
+<text x="775" y="351">Missing price support</text>
+<text x="36" y="474">12 logged transitions   /   8 intakes and 4 decisions   /   No invoices posted or paid</text>
+</g></g></svg>

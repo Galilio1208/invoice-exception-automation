@@ -1,0 +1,177 @@
+{
+  "attempts": [
+    [
+      "intake-01",
+      1,
+      "MATCHED"
+    ],
+    [
+      "intake-02",
+      2,
+      "MATCHED"
+    ],
+    [
+      "intake-03",
+      3,
+      "REVIEW"
+    ],
+    [
+      "intake-04",
+      4,
+      "REVIEW"
+    ],
+    [
+      "intake-05",
+      5,
+      "BLOCKED"
+    ],
+    [
+      "intake-06",
+      6,
+      "BLOCKED"
+    ],
+    [
+      "intake-07",
+      7,
+      "REVIEW"
+    ],
+    [
+      "intake-08",
+      8,
+      "BLOCKED"
+    ],
+    [
+      "intake-09",
+      null,
+      "Duplicate supplier invoice"
+    ],
+    [
+      "intake-01",
+      1,
+      "MATCHED"
+    ]
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "case_id": 1,
+      "actor": "alex",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "MATCHED",
+      "note": "Within tolerance",
+      "request_key": "intake-01"
+    },
+    {
+      "seq": 2,
+      "case_id": 2,
+      "actor": "alex",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "MATCHED",
+      "note": "Within tolerance",
+      "request_key": "intake-02"
+    },
+    {
+      "seq": 3,
+      "case_id": 3,
+      "actor": "bea",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "REVIEW",
+      "note": "Price variance",
+      "request_key": "intake-03"
+    },
+    {
+      "seq": 4,
+      "case_id": 4,
+      "actor": "alex",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "REVIEW",
+      "note": "Dual approval required",
+      "request_key": "intake-04"
+    },
+    {
+      "seq": 5,
+      "case_id": 5,
+      "actor": "alex",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "BLOCKED",
+      "note": "Missing receipt",
+      "request_key": "intake-05"
+    },
+    {
+      "seq": 6,
+      "case_id": 6,
+      "actor": "alex",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "BLOCKED",
+      "note": "Outside review limit",
+      "request_key": "intake-06"
+    },
+    {
+      "seq": 7,
+      "case_id": 7,
+      "actor": "alex",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "REVIEW",
+      "note": "Price variance",
+      "request_key": "intake-07"
+    },
+    {
+      "seq": 8,
+      "case_id": 8,
+      "actor": "alex",
+      "action": "submit",
+      "old_status": null,
+      "new_status": "BLOCKED",
+      "note": "Supplier mismatch",
+      "request_key": "intake-08"
+    },
+    {
+      "seq": 9,
+      "case_id": 3,
+      "actor": "cam",
+      "action": "approve",
+      "old_status": "REVIEW",
+      "new_status": "APPROVED",
+      "note": "Price change confirmed on PO03",
+      "request_key": "vote-0"
+    },
+    {
+      "seq": 10,
+      "case_id": 4,
+      "actor": "bea",
+      "action": "approve",
+      "old_status": "REVIEW",
+      "new_status": "SECOND_REVIEW",
+      "note": "Receipt and order agree",
+      "request_key": "vote-1"
+    },
+    {
+      "seq": 11,
+      "case_id": 4,
+      "actor": "dev",
+      "action": "approve",
+      "old_status": "SECOND_REVIEW",
+      "new_status": "APPROVED",
+      "note": "High value sign-off recorded",
+      "request_key": "vote-2"
+    },
+    {
+      "seq": 12,
+      "case_id": 7,
+      "actor": "cam",
+      "action": "reject",
+      "old_status": "REVIEW",
+      "new_status": "REJECTED",
+      "note": "Price change lacks supporting evidence",
+      "request_key": "vote-3"
+    }
+  ],
+  "queue": []
+}
