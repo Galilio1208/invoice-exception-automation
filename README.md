@@ -1,5 +1,7 @@
 # Accounts payable | Invoice exception automation
 
+[![Verify analysis](https://github.com/Galilio1208/invoice-exception-automation/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/invoice-exception-automation/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [All six studies](https://github.com/Galilio1208/Galilio1208/tree/main/projects)
+
 **Python · SQLite · HTTP API · [Power Automate connector](connector.swagger.json)**
 
 Which invoices can pass a three-way match, and which require evidence or an independent sign-off? This local prototype compares a synthetic invoice against a purchase order and a full-receipt flag. It records the decision and stops before payment.
