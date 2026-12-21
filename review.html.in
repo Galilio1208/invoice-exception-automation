@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts payable | Invoice controls</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192e3e;--dim:#566674;--line:#dedfd9;--green:#086f60;--lite:#e4f2ed;--orange:#963f22;--gold:#82520f}
+body{font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);margin:0;background:#f6f5ef}
+main{max-width:1200px;margin:auto;padding:0 32px}
+header,.flex,.brand,.tabs,.pair,.filters,.fields{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:20px 0;border-bottom:1px solid #cdd2ce}
+.brand,.eyebrow{font-size:12px;color:var(--green);text-transform:uppercase;font-weight:700;letter-spacing:1.4px}
+svg{width:31px;height:31px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(34px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-1.2px}
+h2{font-size:30px;margin-top:5px}
+h3{font-size:16px}
+p,small,footer{font-size:14px;color:var(--dim)}
+small{font-size:13px}
+.title{margin:24px 0 21px}
+.title p{margin-top:6px}
+.stats,.grid,.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stats button{display:block;text-align:left;padding:15px 20px;background:#fff;border-radius:10px;border:1px solid var(--line);color:var(--ink)}
+.stats button:hover,.item:hover{background:#edf3ee}
+.stats button[aria-pressed=true]{background:#1b3647;color:white;border-color:#1b3647}
+.stats button[aria-pressed=true] small{color:#d9e5e5}
+.stats strong{font-size:32px;line-height:1.3}
+.stats span{font-size:14px;font-weight:600}
+.stats .pair:after{content:"";width:11px;height:11px;border:1.5px solid #8ea6a3;border-radius:50%}
+.stats button[aria-pressed=true] .pair:after{background:#a9dfc6;box-shadow:inset 0 0 0 3px #1b3647}
+button,select,input{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #2f6ddd;outline-offset:2px}
+.grid{grid-template-columns:.84fr 1.3fr;gap:18px;margin-top:18px;align-items:start}
+article,aside,details{border:1px solid var(--line);background:white;min-width:0;border-radius:12px}
+aside{overflow:hidden}
+.top{padding:18px 20px;border-bottom:1px solid var(--line)}
+.item{width:100%;display:grid;grid-template-columns:1fr .8fr .8fr;align-items:center;gap:8px;text-align:left;padding:11px 16px;border-bottom:1px solid #eaebe6;border-left:4px solid transparent;font-weight:600;font-size:14px}
+.item:last-child{border-bottom:0}
+.item[aria-pressed=true]{background:var(--lite);border-left-color:var(--green)}
+.item:focus-visible{outline-offset:-4px}
+.item span small{display:block;font-size:12px;font-weight:400;margin-top:2px;text-transform:capitalize}
+.item strong{justify-self:end}
+.pill{border-radius:5px;font-size:12px;font-weight:700;display:inline-block;background:#f1f2f0;padding:4px 8px;justify-self:start;white-space:nowrap}
+.Matched,.Approved{background:#e0f2ea;color:var(--green)}
+.Blocked,.Rejected{background:#ffede4;color:var(--orange)}
+.Review,.Second{background:#fdf3d7;color:var(--gold)}
+article{padding:21px 25px}
+.tabs{gap:18px;justify-content:flex-start;border-bottom:1px solid var(--line);margin-top:19px}
+.tabs button{font-weight:600;color:var(--dim);font-size:14px;padding:10px 0;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}
+.evidence{grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}
+.evidence div{background:#f5f6f4;padding:13px 12px;border-radius:6px}
+.evidence b{display:block;font-size:18px;letter-spacing:-.5px;margin-top:3px}
+#checks{font-size:14px;color:var(--dim);padding-bottom:14px;border-bottom:1px solid var(--line)}
+#history h3{margin:16px 0 13px}
+.event{display:grid;grid-template-columns:29px 1fr;gap:10px;position:relative;padding:0 0 18px}
+.event:last-child{padding:0}
+.event i{background:var(--lite);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:12px;font-weight:700;color:var(--green)}
+.event:not(:last-child):before{content:"";position:absolute;top:26px;bottom:0;width:1px;background:#c2d8d4;left:13px}
+.event b{font-size:14px}
+.event p{font-size:13px;margin-top:3px}
+.event small{font-size:12px}
+.note{font-size:13px;padding:12px 14px;border-left:3px solid #cd9654;background:#f9f5eb;color:#664a23;margin-top:18px}
+.fields{margin:14px 0;align-items:end}
+label{font-size:13px;font-weight:600}
+.fields label{flex:1;min-width:0}
+input[type=number],select{display:block;margin-top:5px;background:white;border:1px solid #bdc8c5;border-radius:6px;width:100%;padding:9px;font-size:14px;color:var(--ink)}
+input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
+.filters{gap:10px;flex-wrap:wrap;justify-content:flex-start}
+.cta{background:var(--green);font-weight:600;color:white;padding:10px 16px;border-radius:7px;font-size:14px}
+.ghost{color:var(--green);background:var(--lite)}
+#result{background:#f4f6f4;padding:12px 14px;border-radius:6px;margin-top:12px}
+#result p{margin-top:6px}
+#sandbox{padding-top:16px}
+#trail{padding-left:20px;font-size:14px;color:var(--dim)}
+#trail li{margin-bottom:4px}
+#back{display:none}
+details{padding:16px 20px;margin:16px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:10px}
+footer{font-size:13px;line-height:1.6;margin:16px 0 28px}
+[hidden]{display:none!important}
+@media(max-width:990px){
+ .grid{grid-template-columns:1fr 1.25fr}.item{padding:11px 8px;gap:4px}
+ .stats button{padding:12px 14px}
+ article{padding:18px}.evidence div{padding:10px 7px}
+ .evidence b{font-size:16px}
+}
+@media(max-width:820px){
+ main{padding:0 16px}.grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ #list{max-height:244px;overflow:auto}
+ #back{display:inline-block;color:var(--green);padding:13px 0 0;font-size:14px}
+ header{align-items:flex-start;flex-direction:column;gap:5px;padding:15px 0}.title{margin:18px 0}
+ .fields{flex-wrap:wrap}.fields label{flex-basis:100%}
+ .stats button{padding:10px}.stats small{font-size:12px}.stats strong{font-size:26px}
+}
+@media(max-width:450px){
+ .evidence{gap:4px}.evidence div{padding:7px}.evidence b{font-size:14px}
+ .evidence small{font-size:12px}.item{font-size:13px}.pill{font-size:11px;padding:4px 6px}
+ .event .flex{align-items:flex-start;flex-wrap:wrap;gap:4px}article{padding:14px}
+ .stats span{font-size:13px}.stats .pair{gap:5px}.tabs{gap:14px}
+ .tabs button{font-size:13px}.top{padding:12px 15px}
+}
+</style>
+</head><body><main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M6 2h20v27l-5-3-5 3-5-3-5 3ZM10 9h12M10 14h6M15 19l3 3 6-7"/></svg>Accounts payable · Controls</div>
+<small>Synthetic replay &nbsp; / &nbsp; USD &nbsp; / &nbsp; No payments</small></header>
+<div class="title"><h1>Which invoices need a second look?</h1>
+<p>Choose an intake route, inspect the evidence and test a different invoice against the same rules.</p></div>
+<div class="stats" role="group" aria-label="Filter cases by intake route">
+<button aria-pressed="true"><div class="pair"><span>Unique invoices</span></div><strong></strong><small></small></button>
+<button aria-pressed="false"><div class="pair"><span>Auto-matched</span></div><strong></strong><small></small></button>
+<button aria-pressed="false"><div class="pair"><span>Manual review</span></div><strong></strong><small></small></button>
+<button aria-pressed="false"><div class="pair"><span>Hard blocks</span></div><strong></strong><small></small></button>
+</div>
+<div class="grid">
+<aside id="register">
+<div class="flex top"><h3>Invoice register</h3><small>Initial route</small></div>
+<div id="list"></div>
+</aside>
+<article id="detail">
+<div class="flex"><div><div class="eyebrow" id="supplier"></div><h2 id="invoice"></h2></div><span id="status" class="pill"></span></div>
+<div class="tabs" role="group" aria-label="View">
+<button id="view" aria-pressed="true">Recorded history</button>
+<button id="try" aria-pressed="false">Simulate routing</button>
+</div>
+<div id="history">
+<div class="evidence">
+<div><small>Invoice</small><b id="amount"></b></div>
+<div><small>Order total</small><b id="authorized"></b></div>
+<div><small>Variance</small><b id="delta"></b></div></div>
+<div id="checks"></div>
+<h3>Decision trail</h3>
+<div id="events" aria-live="polite"></div>
+<div class="note" id="action"></div>
+</div>
+<div id="sandbox" hidden>
+<p>Try a new invoice on this order. Each change starts a fresh scenario. The recorded case stays intact.</p>
+<div class="fields">
+<label>Invoice amount ($)<input id="input" type="number" min="0.01" max="10000000" step="0.01"></label>
+<label>Supplier<select id="vendor"><option>NORTH</option><option>EAST</option><option>WEST</option></select></label>
+<button class="cta ghost" id="reset">Reset</button>
+</div>
+<div class="filters">
+<label><input id="receipt" type="checkbox"> Full receipt</label>
+<label><input id="reserved" type="checkbox"> PO already reserved</label>
+</div>
+<div id="result" aria-live="polite"><span class="pill" id="route"></span><p id="reason"></p><p id="basis"></p></div>
+<div id="review">
+<div class="fields"><label>Signer<select id="actor"></select></label><button class="cta" id="approve">Approve</button><button class="cta ghost" id="reject">Reject</button></div>
+</div>
+<ol id="trail" aria-live="polite"></ol>
+</div>
+<button id="back">↑ Back to register</button>
+</article>
+</div>
+<details><summary>10 requests · 8 cases · 12 recorded transitions</summary>
+<p>One retry reused the original response. A fresh key with the same supplier and invoice number was refused. The three reviews required four decisions. The blocked amount represents exposure awaiting reconciliation. Case counts come from a deliberate test set.</p>
+<p>Supplier mismatch, missing receipt and prior reservation block intake. A difference above $500 or 10% blocks the invoice. An order or invoice of at least $10,000 needs two independent signers. Smaller differences above $5 or 1% require a reviewer. The simulator uses known orders and hypothetical fresh invoice IDs. The Python service also validates unique request keys, duplicate invoices and evidence notes.</p></details>
+<footer>Workflow demonstration using fictional suppliers and staff. The history comes from a local SQLite replay. Simulated decisions exist only in this page. The service stops at approval or rejection. No posting or payment connection exists.</footer>
+</main>
+<script>
+'use strict';
+const data=/*REPLAY*/;
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const money=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:c%100?2:0});
+const tag=(name,text)=>{const n=document.createElement(name);n.textContent=text;return n};
+const buttons=[...document.querySelectorAll('.stats button')];
+const routes=['All','MATCHED','REVIEW','BLOCKED'];
+const names={MATCHED:'Matched',BLOCKED:'Blocked',REVIEW:'Review',SECOND_REVIEW:'Second review',REJECTED:'Rejected',APPROVED:'Approved',INVALID:'Invalid'};
+let selected,stage,dual,signer,sim=false;
+function pill(node,status){
+ node.className='pill '+names[status].split(' ')[0];
+ node.textContent=names[status];
+}
+function view(flag){
+ sim=flag;el('history').hidden=flag;el('sandbox').hidden=!flag;
+ el('view').setAttribute('aria-pressed',!flag);el('try').setAttribute('aria-pressed',flag);
+ el('status').hidden=flag;
+}
+function select(row,button){
+ selected=row;
+ for(const b of el('list').children)b.setAttribute('aria-pressed',button===b);
+ put('invoice',row.invoice);put('supplier',row.supplier+' · '+row.po);
+ pill(el('status'),row.final);
+ put('amount',money(row.invoice_cents));put('authorized',money(row.authorized_cents));
+ put('delta',(row.delta_cents>0?'+':'')+money(row.delta_cents));
+ put('checks','Order supplier '+row.owner+' · '+(row.received?'Full receipt confirmed':'Receipt missing')+' · Submitted by '+row.submitter);
+ el('events').replaceChildren();
+ for(const e of data.events.filter(v=>v.case_id===row.case_id)){
+   const div=tag('div','');div.className='event';
+   const body=tag('div',''),head=tag('div','');head.className='flex';
+   head.append(tag('b',e.actor+' · '+data.roles[e.actor]),tag('small',names[e.new_status]+' · '+e.request_key));
+   body.append(head,tag('p',e.note));div.append(tag('i',e.seq),body);el('events').append(div);
+ }
+ const follow={BLOCKED:'Reconciliation owns this block. Reviewers cannot override it.',APPROVED:'Required evidence and signers recorded. The order remains reserved.',MATCHED:'The amount falls within both tolerances. The order remains reserved.',REJECTED:'The order is released. This supplier invoice retains its identity.'};
+ put('action',follow[row.final]);reset();
+}
+function filter(idx){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));
+ const rows=data.cases.filter(r=>idx===0||r.route===routes[idx]);
+ el('list').replaceChildren();el('list').scrollTop=0;
+ for(const r of rows){
+   const b=tag('button','');b.className='item';
+   const id=tag('span',r.invoice);id.append(tag('small',r.supplier+' · '+r.po));
+   const status=tag('span','');pill(status,r.route);
+   b.append(id,status,tag('strong',money(r.invoice_cents)));
+   b.onclick=()=>{select(r,b);if(matchMedia('(max-width:820px)').matches)el('detail').scrollIntoView()};
+   el('list').append(b);
+ }
+ const initial=idx===0?rows.findIndex(x=>x.po==='PO04'):0;
+ select(rows[initial],el('list').children[initial]);
+}
+function reset(){
+ el('input').value=(selected.invoice_cents/100).toFixed(2);el('vendor').value=selected.supplier;
+ el('receipt').checked=selected.received;el('reserved').checked=false;simulate();
+}
+function classify(){
+ const raw=el('input').value,amount=Math.round(+raw*100),auth=selected.authorized_cents;
+ const gap=Math.abs(amount-auth);
+ if(!/^\d+(\.\d{1,2})?$/.test(raw)||amount<1||amount>1e9)return ['INVALID','Enter a positive amount up to $10,000,000 with at most two decimals.'];
+ if(el('vendor').value!==selected.owner)return ['BLOCKED','Supplier mismatch'];
+ if(!el('receipt').checked)return ['BLOCKED','Missing receipt'];
+ if(el('reserved').checked)return ['BLOCKED','Order already reserved'];
+ if(gap>50000||100*gap>10*auth)return ['BLOCKED','Outside review limit'];
+ if(Math.max(auth,amount)>=1000000)return ['REVIEW','Dual approval required'];
+ if(gap>500||100*gap>auth)return ['REVIEW','Price variance'];
+ return ['MATCHED','Within tolerance'];
+}
+function redraw(){
+ pill(el('route'),stage);
+ el('review').hidden=!['REVIEW','SECOND_REVIEW'].includes(stage);
+}
+function simulate(){
+ const [state,why]=classify();stage=state;dual=why==='Dual approval required';signer=null;
+ put('reason',why);
+ put('basis',selected.po+' · '+selected.owner+' · Authorised '+money(selected.authorized_cents)+' · Submitted by '+selected.submitter);
+ el('actor').value='bea';el('trail').replaceChildren();redraw();
+}
+function vote(approve){
+ if(!['REVIEW','SECOND_REVIEW'].includes(stage))return;
+ const user=el('actor').value,role=stage==='REVIEW'?'reviewer':'controller';
+ let message;
+ if(data.roles[user]!==role||user===selected.submitter||user===signer){
+  message=user+' cannot decide. Select an independent '+role+'.';
+ }else{
+  stage=!approve?'REJECTED':stage==='REVIEW'&&dual?'SECOND_REVIEW':'APPROVED';
+  signer=user;message=user+(approve?' approved. ':' rejected. ')+(stage==='SECOND_REVIEW'?'Controller required.':'Simulation closed.');
+ }
+ el('trail').append(tag('li',message));redraw();
+}
+buttons.forEach((b,i)=>{
+ const rows=data.cases.filter(r=>!i||r.route===routes[i]);
+ b.querySelector('strong').textContent=rows.length;
+ b.querySelector('small').textContent='  ·  '+money(rows.reduce((a,r)=>a+r.invoice_cents,0));
+ b.onclick=()=>filter(i);
+});
+Object.entries(data.roles).forEach(([name,role])=>el('actor').add(new Option(name+' · '+role,name)));
+el('view').onclick=()=>view(false);el('try').onclick=()=>view(true);
+for(const k of ['input','vendor','receipt','reserved'])el(k).oninput=simulate;
+el('approve').onclick=()=>vote(true);el('reject').onclick=()=>vote(false);
+el('reset').onclick=reset;
+el('back').onclick=()=>el('register').scrollIntoView();
+filter(0);
+</script></body></html>

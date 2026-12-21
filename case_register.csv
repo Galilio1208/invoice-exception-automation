@@ -1,0 +1,9 @@
+case_id,supplier,invoice,po,owner,authorized_cents,received,invoice_cents,delta_cents,route,reason,final,decisions,submitter
+1,NORTH,INV001,PO01,NORTH,100000,True,100000,0,MATCHED,Within tolerance,MATCHED,0,alex
+2,NORTH,INV002,PO02,NORTH,80000,True,80500,500,MATCHED,Within tolerance,MATCHED,0,alex
+3,EAST,INV003,PO03,EAST,240000,True,249000,9000,REVIEW,Price variance,APPROVED,1,bea
+4,WEST,INV004,PO04,WEST,1500000,True,1500000,0,REVIEW,Dual approval required,APPROVED,2,alex
+5,EAST,INV005,PO05,EAST,480000,False,480000,0,BLOCKED,Missing receipt,BLOCKED,0,alex
+6,WEST,INV006,PO06,WEST,350000,True,420000,70000,BLOCKED,Outside review limit,BLOCKED,0,alex
+7,NORTH,INV007,PO07,NORTH,120000,True,125000,5000,REVIEW,Price variance,REJECTED,1,alex
+8,EAST,INV008,PO08,WEST,150000,True,150000,0,BLOCKED,Supplier mismatch,BLOCKED,0,alex

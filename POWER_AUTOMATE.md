@@ -2,11 +2,19 @@
 
 The [OpenAPI 2.0 definition](connector.swagger.json) describes the local HTTP contract. The Python server binds to loopback. A cloud flow cannot reach that address. The connector is a template for an isolated test environment and has not been imported into a Microsoft tenant.
 
+## Prepare the connector draft offline
+
+```sh
+python prepare_connector.py sandbox.example.invalid > connector.draft.json
+```
+
+The reserved example domain keeps the template disconnected. Replace it with the approved adapter hostname in a private sandbox. The generator removes both demo actor parameters, sets HTTPS, preserves idempotency headers and adds amount and note bounds. [Tests](test_controls.py) check that all four operations remain. Credentials, flow bindings and delegated identity configuration belong in the tenant. The draft has no authentication configuration and must stay disconnected until the security review is complete.
+
 ## Configure a sandbox
 
 1. Run the local tests first. Use synthetic invoices exclusively. Keep the local service private. It trusts a caller-supplied actor and offers no authentication.
 2. For a Power Platform trial, have a sandbox administrator provide an authenticated HTTPS adapter in front of a private instance. Use a gateway if required. The adapter must authenticate each caller, discard any incoming demo actor header and map the verified identity to the approved role. Restrict audit access and log rejected requests separately. Never expose the unprotected Python listener.
-3. In a copy of the JSON, change `host` to the adapter hostname, change `schemes` to `["https"]`, and remove the two `X-Demo-Actor` parameters. In Power Automate, open **Custom connectors → New custom connector → Import an OpenAPI file**. Import the copy, configure the adapter’s authentication under **Security**, review the four operations under **Definition** and create the connector. The environment needs permission and licensing for custom connectors.
+3. Generate a local draft using the approved adapter hostname. In Power Automate, open **Custom connectors → New custom connector → Import an OpenAPI file**. Import the copy, configure the adapter’s authentication under **Security**, review the four operations under **Definition** and create the connector. The environment needs permission and licensing for custom connectors.
 4. Test the intake and queue operations on a fresh test database. Use the first entry of [invoices.csv](invoices.csv) with an integer amount. The column `key` supplies the Idempotency-Key header. The local `actor` column is test metadata, never an invoice field.
 
 ## Build the flows

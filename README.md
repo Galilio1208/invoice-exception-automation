@@ -1,5 +1,7 @@
 # Accounts payable | Invoice exception automation
 
+[Interactive case study](https://galilio1208.github.io/Galilio1208/cases/invoices.html) · [2-minute walkthrough](https://galilio1208.github.io/Galilio1208/cases/invoices.html#film) · [Requirements and rollout](IMPLEMENTATION.md) · [Download offline simulator](dashboard.html?raw=true) · [Case register](case_register.csv)
+
 [![Verify analysis](https://github.com/Galilio1208/invoice-exception-automation/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/invoice-exception-automation/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [All six studies](https://github.com/Galilio1208/Galilio1208/tree/main/projects)
 
 **Python · SQLite · HTTP API · [Power Automate connector](connector.swagger.json)**
@@ -13,6 +15,12 @@ Which invoices can pass a three-way match, and which require evidence or an inde
 In the [ten-request replay](invoices.csv), one retry returned its original response and one duplicate invoice was refused. Of the eight cases, **two matched automatically** and **three required review**. The remaining **$10,500 across three blocks** involved a missing receipt, excessive variance or a supplier mismatch. Give those cases to reconciliation before expanding reviewer permissions. The blocked amount measures exposure awaiting investigation. No cost savings are assumed.
 
 Four decisions closed the three reviews. One $15,000 invoice needed two distinct signers. [Inspect all 12 recorded transitions](example.json). The cases were selected to exercise the controls. Their frequencies cannot predict production workload.
+
+### Explore the controls
+
+Open the [simulator](https://galilio1208.github.io/Galilio1208/cases/invoices.html), choose INV004 and select **Simulate routing**. Approve as Bea and try the same signer again. Only Dev can complete the controller stage. Remove the receipt to see why the invoice must go to reconciliation. Switch to **Recorded history** to inspect the original event sequence. These changes stay in memory.
+
+The eight invoices total **$31,045**. The three entering review total $18,740. One $15,000 invoice accounts for 80% of that review value and two of the four reviewer actions. Test controller availability before introducing the second approval in a live queue.
 
 ## Control rules and acceptance criteria
 
@@ -36,6 +44,7 @@ No packages or credentials are required. The replay uses a temporary database an
 
 ```sh
 python demo.py
+python controls.py
 python -m unittest -v
 python server.py
 ```
@@ -52,6 +61,12 @@ curl -s http://127.0.0.1:8765/audit
 ```
 
 Use the returned ID with `POST /decisions`, an independent actor, a new key and a JSON body containing `id`, `decision` and `note`. The synthetic users are Alex (clerk), Bea and Cam (reviewers), and Dev (controller). Header values use lowercase names.
+
+## Reconciliation and release checks
+
+Run `python controls.py --check` to compare a fresh replay with the published register and dashboard. For an existing local sample database, run `python controls.py --database demo.sqlite` to check it in read-only mode. The verifier replays the committed requests against a new temporary database, then compares decisions, case details and cached responses. It prints counts and never publishes the local database.
+
+This check assumes the same policy, users and purchase orders as the original run. It ignores generated timestamps. An independent audit store would still be needed to detect coordinated changes to the database.
 
 ## Integration boundary
 
